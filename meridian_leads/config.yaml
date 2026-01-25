@@ -1,0 +1,395 @@
+# Meridian Lead Finder Configuration
+# ===================================
+
+# Company Information
+company:
+  name: "Meridian Accounting and Advisory Services, LLC"
+  specialization: "Real estate investor bookkeeping"
+  services:
+    - "Monthly bookkeeping"
+    - "Tax prep support"
+    - "QuickBooks/AppFolio integration"
+  pricing_range: "$300-$800/month"
+  location: "Brooklyn Park, Minnesota"
+  service_area: "Serves clients nationwide"
+  calendly_link: "https://calendly.com/meridian-accounting"  # Update with actual link
+  email_signature: |
+    Best regards,
+
+    Meridian Accounting and Advisory Services
+    Specialized Bookkeeping for Real Estate Investors
+    Brooklyn Park, Minnesota | Serving Clients Nationwide
+
+# API Keys (update with your credentials)
+api_keys:
+  reddit:
+    client_id: "YOUR_REDDIT_CLIENT_ID"
+    client_secret: "YOUR_REDDIT_CLIENT_SECRET"
+    user_agent: "MeridianLeadFinder/1.0 by YourUsername"
+    username: "YOUR_REDDIT_USERNAME"  # Optional, for authenticated actions
+    password: "YOUR_REDDIT_PASSWORD"  # Optional, for authenticated actions
+
+# Platform Settings
+platforms:
+  reddit:
+    enabled: true
+    subreddits:
+      - "realestateinvesting"
+      - "landlords"
+      - "smallbusiness"
+      - "bookkeeping"
+      - "tax"
+      - "Entrepreneur"
+      - "sidehustle"
+    posts_per_subreddit: 100  # Number of recent posts to scan
+    check_comments: true
+
+  biggerpockets:
+    enabled: true
+    forums:
+      - "Tax, Legal Issues, Pair & Contracts"
+      - "Property Management"
+      - "Real Estate Rookie"
+    pages_per_forum: 5
+
+  linkedin:
+    enabled: true
+    target_titles:
+      - "investor"
+      - "landlord"
+      - "property manager"
+      - "real estate"
+      - "portfolio manager"
+      - "property owner"
+
+  facebook:
+    enabled: false  # Manual mode only
+    groups:
+      - "Real Estate Investors - Minnesota"
+      - "Landlords & Property Managers"
+      - "Small Business Owners Network"
+
+  google_alerts:
+    enabled: true
+    email_folder: "Google Alerts"  # IMAP folder name
+
+# Search Keywords
+keywords:
+  primary:
+    - "bookkeeping"
+    - "accountant"
+    - "CPA"
+    - "QuickBooks"
+    - "behind on books"
+    - "tax prep"
+    - "messy financials"
+    - "need help with numbers"
+    - "recommendations for bookkeeper"
+
+  software:
+    - "AppFolio"
+    - "Buildium"
+    - "Rent Manager"
+    - "Stessa"
+    - "QuickBooks"
+    - "Xero"
+    - "FreshBooks"
+
+  pain_points:
+    - "disaster"
+    - "cleanup"
+    - "catch up"
+    - "years of receipts"
+    - "outgrew"
+    - "too many properties"
+    - "can't keep up"
+    - "growing portfolio"
+    - "tax season"
+    - "deadline"
+    - "extension"
+    - "audit"
+    - "CPA dropped me"
+    - "accountant retired"
+    - "looking for new"
+    - "doing it myself"
+    - "spouse does books"
+    - "spending weekends"
+    - "IRS letter"
+    - "penalty"
+    - "notices"
+
+# Pain Point Classification Rules
+pain_points:
+  mess:
+    keywords:
+      - "behind"
+      - "disaster"
+      - "cleanup"
+      - "catch up"
+      - "years of receipts"
+      - "messy"
+      - "unorganized"
+      - "chaos"
+      - "pile of"
+      - "shoebox"
+    weight: 1.0
+
+  scaling:
+    keywords:
+      - "outgrew"
+      - "too many properties"
+      - "can't keep up"
+      - "growing portfolio"
+      - "expanding"
+      - "adding properties"
+      - "just bought"
+      - "acquired"
+    weight: 1.2
+
+  software:
+    keywords:
+      - "QuickBooks"
+      - "AppFolio"
+      - "integration"
+      - "sync"
+      - "Buildium"
+      - "Stessa"
+      - "software"
+      - "not working"
+      - "won't connect"
+    weight: 1.0
+
+  tax_panic:
+    keywords:
+      - "tax season"
+      - "CPA needs"
+      - "deadline"
+      - "extension"
+      - "April"
+      - "filing"
+      - "1099"
+      - "Schedule E"
+    weight: 1.3
+
+  firing:
+    keywords:
+      - "CPA dropped me"
+      - "accountant retired"
+      - "looking for new"
+      - "fired my"
+      - "let go of"
+      - "replacing"
+      - "new accountant"
+    weight: 1.1
+
+  diy_tired:
+    keywords:
+      - "doing it myself"
+      - "spouse does books"
+      - "spending weekends"
+      - "wife handles"
+      - "husband does"
+      - "tired of"
+      - "hate doing"
+      - "DIY"
+    weight: 0.9
+
+  compliance:
+    keywords:
+      - "IRS letter"
+      - "audit"
+      - "penalty"
+      - "notices"
+      - "CP2000"
+      - "compliance"
+      - "back taxes"
+    weight: 1.4
+
+# Lead Scoring Weights
+scoring:
+  portfolio_size:
+    max_points: 30
+    rules:
+      small: 10      # 1-4 units
+      medium: 20     # 5-10 units
+      large: 30      # 11+ units
+    keywords:
+      - "portfolio"
+      - "doors"
+      - "units"
+      - "properties"
+      - "rentals"
+
+  urgency:
+    max_points: 30
+    rules:
+      tax_deadline: 15
+      asap_urgent: 10
+      audit_irs: 15
+      recent_post: 5  # Posted within 7 days
+
+  budget_signals:
+    max_points: 20
+    positive:
+      paying_for_services: 10
+      professional_titles: 10  # LLC, business owner
+    negative:
+      cheap_free_diy: -10
+
+  geography:
+    max_points: 10
+    minnesota: 10
+    midwest: 5
+    other: 0
+    midwest_states:
+      - "Minnesota"
+      - "Wisconsin"
+      - "Iowa"
+      - "North Dakota"
+      - "South Dakota"
+      - "Illinois"
+      - "Michigan"
+      - "Indiana"
+      - "Ohio"
+
+  engagement:
+    max_points: 10
+    high_upvotes: 5  # More than 10 upvotes
+    multiple_posts: 5
+
+# Outreach Templates
+outreach:
+  biggerpockets:
+    max_words: 150
+    tone: "professional but community-friendly"
+    template: |
+      Hey {name}, saw your post about {pain_point_reference} - that's a super common issue with rental portfolios.
+
+      I run a bookkeeping practice specializing in real estate investors and we've solved this exact problem for several clients. {value_tip}
+
+      If you want, I can share more details - or happy to jump on a 15-min call if you're still stuck. No pressure either way!
+
+  reddit:
+    max_words: 120
+    tone: "casual, helpful, not salesy"
+    template: |
+      Hey! Your post in r/{subreddit} about {pain_point_reference} resonated - I work with RE investors on exactly this.
+
+      Quick tip: {value_tip}
+
+      Happy to share more if helpful, just DM me.
+
+  linkedin:
+    max_words: 100
+    tone: "professional"
+    template: |
+      Hi {name}, noticed you manage {portfolio_reference} - I specialize in bookkeeping for real estate investors and often help portfolios your size streamline their financials.
+
+      Would you be open to a quick chat about how others in your position handle {pain_point_reference}?
+
+  email:
+    max_words: 200
+    subject_templates:
+      - "Quick question about your {property_type} bookkeeping"
+      - "Saw your post about {pain_point} - might be able to help"
+      - "Fellow real estate bookkeeping nerd here"
+    template: |
+      Hi {name},
+
+      I came across your post about {pain_point_reference} and it caught my attention because this is exactly what we help real estate investors solve every day.
+
+      {value_tip}
+
+      I'm the founder of Meridian Accounting - we specialize in bookkeeping for investors with rental portfolios. Our clients typically have 5-20+ units and need someone who actually understands real estate accounting (not just generic small business books).
+
+      Would you be open to a quick 15-minute call to see if we might be a fit? Here's my calendar: {calendly_link}
+
+      {email_signature}
+
+# Follow-up Sequence
+followup:
+  day_3:
+    message: |
+      Just bumping this - also wanted to mention {secondary_tip}
+
+      Let me know if you'd like to chat!
+
+  day_7:
+    message: |
+      Thought you might find this useful: {content_link}
+
+      No pressure - just sharing in case it helps with what you were dealing with!
+
+  day_14:
+    message: |
+      Hey {name}, still dealing with {pain_point}? Happy to help if timing's better now.
+
+      Feel free to reach out whenever makes sense!
+
+  day_30:
+    action: "add_to_newsletter"
+    message: "Stop direct outreach, add to monthly newsletter list"
+
+# Value Tips by Pain Point (used in outreach)
+value_tips:
+  mess:
+    - "One thing that helps is starting with bank reconciliation for just the last 3 months - it's less overwhelming and catches most of what you need."
+    - "I'd suggest setting up a separate business checking account if you haven't already - makes cleanup 10x easier."
+    - "Try categorizing transactions in batches of 50 - it's less overwhelming than trying to do everything at once."
+
+  scaling:
+    - "When you hit 5+ properties, the game changer is having a standardized chart of accounts that maps to Schedule E lines."
+    - "Most investors I work with benefit from property-level P&L tracking once they hit double-digit units."
+    - "Consider using class tracking in QuickBooks to separate each property - makes analysis much easier."
+
+  software:
+    - "The sync issues usually come from mismatched account mapping - try re-linking just your operating account first."
+    - "AppFolio's QuickBooks integration works best when you do a weekly sync rather than daily."
+    - "I've found that exporting as IIF files from AppFolio gives cleaner results than the direct sync."
+
+  tax_panic:
+    - "Focus on getting your rental income and mortgage interest right first - those are the biggest Schedule E items."
+    - "If you're behind, request an extension now and tackle the cleanup in order of tax impact."
+    - "Most CPAs just need a clean P&L by property and your depreciation schedules - start there."
+
+  firing:
+    - "When transitioning accountants, get a copy of your prior year tax returns and depreciation schedules ASAP."
+    - "Ask your outgoing CPA for a trial balance - it makes the handoff much smoother."
+    - "Make sure to get your QuickBooks file backup before the transition - some CPAs restrict access."
+
+  diy_tired:
+    - "The weekends are never coming back once you have enough properties - outsourcing the books usually pays for itself in time saved."
+    - "Most DIY landlords I work with save 10-15 hours/month once they hand off bookkeeping."
+    - "Start by outsourcing just the reconciliation - it's the most time-consuming part."
+
+  compliance:
+    - "IRS notices are usually fixable - respond within 30 days with documentation and most issues get resolved."
+    - "CP2000 notices often come from unreported 1099s - pull your wage and income transcript to see what they have."
+    - "Audit-proofing starts with good records - make sure you have receipts backed up digitally for everything."
+
+# Content Resources (for follow-up day 7)
+content_resources:
+  - title: "Real Estate Investor's Guide to Tax Season"
+    url: "https://example.com/tax-guide"
+    pain_points: ["tax_panic", "mess"]
+
+  - title: "How to Set Up QuickBooks for Rental Properties"
+    url: "https://example.com/quickbooks-setup"
+    pain_points: ["software", "scaling"]
+
+  - title: "When to Hire a Bookkeeper (The Numbers)"
+    url: "https://example.com/hiring-bookkeeper"
+    pain_points: ["diy_tired", "scaling"]
+
+# Database Settings
+database:
+  path: "meridian_leads.db"
+  backup_enabled: true
+  backup_frequency: "daily"
+
+# Scraping Settings
+scraping:
+  delay_between_requests: 2  # seconds
+  max_retries: 3
+  timeout: 30  # seconds
+  user_agent: "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36"
