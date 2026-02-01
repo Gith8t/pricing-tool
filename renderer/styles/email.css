@@ -1,0 +1,250 @@
+/* ========================================
+   AiCFO - Email Module Styles
+   ======================================== */
+
+.page-email {
+  padding: 0 !important;
+  height: 100%;
+}
+
+.email-layout {
+  display: flex;
+  height: calc(100vh - 48px);
+}
+
+.email-sidebar {
+  width: 340px;
+  border-right: 1px solid var(--border);
+  background: var(--panel);
+  display: flex;
+  flex-direction: column;
+}
+
+.email-sidebar-header {
+  padding: 16px 20px;
+  border-bottom: 1px solid var(--border);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.email-sidebar-header h2 {
+  font-size: 18px;
+  font-weight: 700;
+}
+
+.btn-compose {
+  background: var(--primary);
+  color: white;
+  border: none;
+  padding: 6px 14px;
+  border-radius: var(--radius-md);
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all var(--transition);
+}
+
+.btn-compose:hover {
+  background: var(--primary-dark);
+}
+
+.email-filters {
+  display: flex;
+  gap: 4px;
+  padding: 8px 16px;
+  border-bottom: 1px solid var(--border-light);
+}
+
+.email-filter {
+  background: none;
+  border: none;
+  padding: 4px 12px;
+  border-radius: var(--radius-sm);
+  font-size: 12px;
+  color: var(--text-muted);
+  cursor: pointer;
+  transition: all var(--transition);
+}
+
+.email-filter.active {
+  background: var(--primary-light);
+  color: var(--primary);
+  font-weight: 600;
+}
+
+.email-filter:hover:not(.active) {
+  background: var(--bg);
+}
+
+.email-list {
+  flex: 1;
+  overflow-y: auto;
+}
+
+.email-item {
+  padding: 12px 20px;
+  border-bottom: 1px solid var(--border-light);
+  cursor: pointer;
+  transition: background var(--transition);
+}
+
+.email-item:hover {
+  background: var(--bg);
+}
+
+.email-item.active {
+  background: var(--primary-light);
+  border-left: 3px solid var(--primary);
+}
+
+.email-item.unread {
+  background: #fafaf7;
+}
+
+.email-item.unread .email-item-from {
+  font-weight: 700;
+}
+
+.email-item-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 4px;
+}
+
+.email-item-from {
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--text);
+}
+
+.email-item-time {
+  font-size: 11px;
+  color: var(--text-light);
+}
+
+.email-item-subject {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--text);
+  margin-bottom: 2px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.email-item-preview {
+  font-size: 12px;
+  color: var(--text-muted);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.email-urgent-dot {
+  display: inline-block;
+  width: 8px;
+  height: 8px;
+  background: var(--danger);
+  border-radius: 50%;
+  margin-right: 6px;
+}
+
+/* Email Reader */
+.email-reader {
+  flex: 1;
+  overflow-y: auto;
+  background: var(--bg);
+}
+
+.email-placeholder {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  height: 100%;
+  color: var(--text-muted);
+  gap: 12px;
+}
+
+.email-reader-content {
+  padding: 32px;
+  max-width: 800px;
+}
+
+.email-reader-header {
+  margin-bottom: 24px;
+}
+
+.email-reader-subject {
+  font-size: 22px;
+  font-weight: 700;
+  color: var(--text);
+  margin-bottom: 16px;
+}
+
+.email-reader-meta {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding-bottom: 16px;
+  border-bottom: 1px solid var(--border);
+}
+
+.email-reader-avatar {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background: var(--primary-light);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 700;
+  color: var(--primary);
+  font-size: 16px;
+}
+
+.email-reader-from-info {
+  flex: 1;
+}
+
+.email-reader-from {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--text);
+}
+
+.email-reader-to {
+  font-size: 12px;
+  color: var(--text-muted);
+}
+
+.email-reader-date {
+  font-size: 12px;
+  color: var(--text-muted);
+}
+
+.email-reader-body {
+  font-size: 14px;
+  line-height: 1.7;
+  color: var(--text);
+  margin-top: 20px;
+  font-family: var(--font-mono);
+}
+
+.email-reader-body p {
+  margin-bottom: 12px;
+}
+
+.email-reply-bar {
+  margin-top: 24px;
+  padding-top: 16px;
+  border-top: 1px solid var(--border);
+  display: flex;
+  gap: 8px;
+}
+
+.email-reply-bar .btn {
+  font-size: 12px;
+}

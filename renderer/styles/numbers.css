@@ -1,0 +1,252 @@
+/* ========================================
+   AiCFO - Numbers / Financial Dashboard
+   ======================================== */
+
+.numbers-tabs {
+  display: flex;
+  gap: 4px;
+  margin-top: 12px;
+}
+
+.numbers-tab {
+  background: none;
+  border: 1px solid var(--border);
+  padding: 8px 16px;
+  border-radius: var(--radius-md);
+  font-size: 13px;
+  color: var(--text-muted);
+  cursor: pointer;
+  transition: all var(--transition);
+}
+
+.numbers-tab.active {
+  background: var(--primary);
+  color: white;
+  border-color: var(--primary);
+}
+
+.numbers-tab:hover:not(.active) {
+  background: var(--bg-dark);
+}
+
+.numbers-content {
+  margin-top: 8px;
+}
+
+/* KPI Cards */
+.kpi-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 16px;
+  margin-bottom: 24px;
+}
+
+.kpi-card {
+  background: var(--panel);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  padding: 20px;
+}
+
+.kpi-label {
+  font-size: 12px;
+  color: var(--text-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  margin-bottom: 8px;
+}
+
+.kpi-value {
+  font-size: 28px;
+  font-weight: 700;
+  color: var(--text);
+  font-family: var(--font-mono);
+}
+
+.kpi-change {
+  font-size: 12px;
+  margin-top: 4px;
+  font-weight: 600;
+}
+
+.kpi-change.positive {
+  color: var(--success);
+}
+
+.kpi-change.negative {
+  color: var(--danger);
+}
+
+/* Financial Table */
+.fin-table-container {
+  background: var(--panel);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  margin-bottom: 24px;
+}
+
+.fin-table-header {
+  padding: 16px 20px;
+  border-bottom: 1px solid var(--border);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.fin-table-title {
+  font-size: 16px;
+  font-weight: 600;
+}
+
+.fin-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 13px;
+}
+
+.fin-table th {
+  text-align: left;
+  padding: 10px 16px;
+  background: var(--bg);
+  font-weight: 600;
+  color: var(--text-muted);
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  border-bottom: 1px solid var(--border);
+}
+
+.fin-table td {
+  padding: 10px 16px;
+  border-bottom: 1px solid var(--border-light);
+  font-family: var(--font-mono);
+}
+
+.fin-table tr:hover {
+  background: var(--bg);
+}
+
+.fin-table .row-header {
+  font-weight: 600;
+  font-family: var(--font-main);
+}
+
+.fin-table .row-total {
+  font-weight: 700;
+  background: var(--bg);
+  border-top: 2px solid var(--border);
+}
+
+.fin-table .row-subtotal {
+  font-weight: 600;
+  font-style: italic;
+}
+
+.fin-table .negative {
+  color: var(--danger);
+}
+
+.fin-table .positive {
+  color: var(--success);
+}
+
+/* Chart placeholder */
+.chart-container {
+  background: var(--panel);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  padding: 20px;
+  margin-bottom: 24px;
+}
+
+.chart-title {
+  font-size: 16px;
+  font-weight: 600;
+  margin-bottom: 16px;
+}
+
+.chart-placeholder {
+  height: 200px;
+  display: flex;
+  align-items: flex-end;
+  gap: 8px;
+  padding: 0 20px;
+}
+
+.chart-bar-group {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+}
+
+.chart-bar {
+  width: 100%;
+  max-width: 40px;
+  background: var(--primary);
+  border-radius: 4px 4px 0 0;
+  transition: height 0.5s ease;
+  min-height: 4px;
+}
+
+.chart-bar.secondary {
+  background: var(--primary-light);
+  border: 1px solid var(--primary);
+}
+
+.chart-bar-label {
+  font-size: 10px;
+  color: var(--text-muted);
+  text-align: center;
+}
+
+/* Cash Flow Waterfall */
+.waterfall-container {
+  display: flex;
+  align-items: flex-end;
+  gap: 6px;
+  height: 200px;
+  padding: 0 20px;
+}
+
+.waterfall-bar {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-end;
+}
+
+.waterfall-fill {
+  width: 80%;
+  max-width: 50px;
+  border-radius: 4px 4px 0 0;
+  transition: height 0.5s ease;
+}
+
+.waterfall-fill.inflow {
+  background: var(--success);
+}
+
+.waterfall-fill.outflow {
+  background: var(--danger);
+}
+
+.waterfall-fill.net {
+  background: var(--primary);
+}
+
+.waterfall-label {
+  font-size: 9px;
+  color: var(--text-muted);
+  margin-top: 4px;
+  text-align: center;
+}
+
+@media (max-width: 1100px) {
+  .kpi-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
